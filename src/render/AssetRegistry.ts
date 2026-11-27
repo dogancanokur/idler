@@ -3,7 +3,7 @@
  * olmayanlar için `null` döner (çağıran yer tutucu çizer). 404 isteği hiç yapılmaz.
  */
 import { Assets, Rectangle, Texture } from 'pixi.js';
-import { assetPath, assetUrl, AssetManifest, loadManifest, type AssetCategory } from './manifest';
+import { assetPath, assetUrl, AssetManifest, sharedManifest, type AssetCategory } from './manifest';
 import { frameRect, parseSheetMeta, sheetFitsImage, type FrameRect, type SheetMeta } from './sheet';
 
 export interface LoadedSheet {
@@ -23,7 +23,7 @@ export class AssetRegistry {
   ) {}
 
   static async create(baseUrl: string = import.meta.env.BASE_URL): Promise<AssetRegistry> {
-    const manifest = await loadManifest((u) => fetch(u, { cache: 'no-cache' }), baseUrl);
+    const manifest = await sharedManifest(baseUrl);
     return new AssetRegistry(manifest, baseUrl);
   }
 

@@ -1,8 +1,8 @@
 /**
- * Faz 3: PixiJS izometrik sahne buraya gelecek.
- * Bağlantı noktaları:
- *  - controller.addLoopHook({ start, stop }) -> PixiJS ticker görünürlükle başlar/durur (max 30 FPS)
- *  - controller.bus.on(e => ...) veya bus.since(seq) -> hit/kill/loot/levelUp animasyonları
- *  - controller.state (salt okunur) -> run.enemies, run.phase, hero.hp
+ * İzometrik sahne (Faz 3). PixiJS'e bağlı kısımlar `IsoScene` içinde; saf mantık
+ * (iso geometri, sheet matematiği, manifest) ayrı modüllerde ve testli.
+ * UI bu modülü dinamik import eder (debug modu Pixi yüklemez).
  */
 export type { LoopHook } from '../app/GameController';
+export { IsoScene, MAX_FPS, type SceneStats } from './IsoScene';
+export { AssetRegistry } from './AssetRegistry';

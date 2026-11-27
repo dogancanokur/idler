@@ -79,3 +79,11 @@ export function assetUrl(baseUrl: string, path: string): string {
 export function assetPath(category: AssetCategory, id: string, ext: 'png' | 'json'): string {
   return `assets/${category}/${id}.${ext}`;
 }
+
+let shared: Promise<AssetManifest> | null = null;
+
+/** Uygulama genelinde tek manifest yüklemesi (UI ve sahne paylaşır). */
+export function sharedManifest(baseUrl: string = import.meta.env.BASE_URL): Promise<AssetManifest> {
+  if (!shared) shared = loadManifest((u) => fetch(u, { cache: 'no-cache' }), baseUrl);
+  return shared;
+}
