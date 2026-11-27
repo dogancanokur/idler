@@ -158,7 +158,7 @@ export class Effects {
     const fx = this.texts.spawn(x + (Math.random() - 0.5) * 14, y, crit ? 1100 : 850);
     fx.obj.text = crit ? `${amount}!` : String(amount);
     fx.obj.tint = crit ? 0xffb12e : kind === 'taken' ? 0xff6a5a : 0xffffff;
-    const base = crit ? 0.72 : 0.46;
+    const base = crit ? 0.85 : 0.58;
     fx.s0 = base * (crit ? 1.9 : 1.3);
     fx.s1 = base;
     fx.vx = (Math.random() - 0.5) * 30;
@@ -169,7 +169,7 @@ export class Effects {
   }
 
   /** Genel yüzen yazı (altın, seviye, bilgi) */
-  label(x: number, y: number, text: string, color: number, scale = 0.42, life = 1300): void {
+  label(x: number, y: number, text: string, color: number, scale = 0.5, life = 1300): void {
     const fx = this.texts.spawn(x, y, life);
     fx.obj.text = text;
     fx.obj.tint = color;

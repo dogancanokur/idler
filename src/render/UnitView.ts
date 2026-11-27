@@ -18,7 +18,7 @@ const LUNGE_MS = 260;
 const PLACEHOLDER_IMPACT_MS = 110;
 const DEATH_FADE_MS = 700;
 const SHEET_CORPSE_MS = 1100;
-const FLASH_TINT = 0xff6a5a;
+const FLASH_TINT = 0xffa89c;
 
 const tmp: Point = { x: 0, y: 0 };
 
@@ -81,8 +81,8 @@ export class UnitView extends Container {
       sp.anchor.set(a.x, a.y);
       this.sprite = sp;
       this.body.addChild(sp);
-      // Sheet'teki karakter yüksekliği ~ anchor.y - 10
-      this.heightPx = (sheet.meta.anchor.y - 8) * this.baseScale;
+      // Sheet'teki karakter yüksekliği ≈ anchor.y - kare yüksekliğinin ~%28'i (baş üstü boşluk)
+      this.heightPx = (sheet.meta.anchor.y - sheet.meta.frameHeight * 0.28) * this.baseScale;
     } else {
       this.addChild(new Graphics(unitShadow(visual.size)));
       this.gfx = new Graphics(unitContext(visualKey, visual));

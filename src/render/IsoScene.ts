@@ -39,6 +39,10 @@ import {
 import { UnitView } from './UnitView';
 
 export const MAX_FPS = 30;
+/** Odayı sığdıran ölçeğin üstüne yakınlaştırma */
+const CAMERA_ZOOM = 1.3;
+/** Kameranın ortaladığı ızgara noktası (kahraman ile düşmanların ortası) */
+const CAMERA_FOCUS: Readonly<Point> = { x: 4.6, y: 4.4 };
 const HERO_WALK_MS = 900;
 const ENEMY_WALK_MS = 650;
 const IMPACT_QUEUE = 48;
@@ -312,9 +316,13 @@ export class IsoScene {
     const b = roomBounds();
     const bw = b.maxX - b.minX;
     const bh = b.maxY - b.minY + 40; // birimler/HP çubukları için pay
-    const scale = Math.max(0.5, Math.min(2.4, Math.min((w - 24) / bw, (h - 70) / bh)));
+    // Oda tamamen sığsın, ama savaş alanı büyük görünsün diye ön köşeler biraz kırpılabilir (ZOOM).
+    const scale = Math.max(0.5, Math.min(2.6, Math.min((w - 16) / bw, (h - 60) / bh) * CAMERA_ZOOM));
+    gridToScreen(CAMERA_FOCUS.x, CAMERA_FOCUS.y, tmp);
+    const fx = tmp.x;
+    const fy = tmp.y - 30;
     this.world.scale.set(scale);
-    this.world.position.set(Math.round(w / 2 - ((b.minX + b.maxX) / 2) * scale), Math.round(h / 2 - ((b.minY + b.maxY) / 2) * scale - 12));
+    this.world.position.set(Math.round(w / 2 - fx * scale), Math.round(h * 0.46 - fy * scale));
     this.vignette.width = w;
     this.vignette.height = h;
     for (const m of this.motes) {
@@ -547,7 +555,7 @@ export class IsoScene {
     if (im.kill) {
       target.die();
       this.effects.burst(tmp.x, tmp.y - target.heightPx / 2, 0xc4b8a8, 6, 60);
-      this.effects.label(tmp.x, topY - 4, `+${im.damage} altın`, 0xffd66a, 0.36, 1200);
+      this.effects.label(tmp.x + 18, topY - 22, `+${im.damage} altın`, 0xffd66a, 0.42, 1200);
       return;
     }
     target.setHp(im.hp, target.maxHp);

@@ -117,7 +117,9 @@ export function buildRoom(seed: number, propCount: number, w = ROOM_W, h = ROOM_
     for (let i = 0; i < PROP_SPOTS.length; i++) {
       const [gx, gy] = PROP_SPOTS[i]!;
       if (gx >= w || gy >= h) continue;
-      props.push({ gx, gy, index: (i + Math.floor(hash2(i, 7, seed) * propCount)) % propCount });
+      // ilk propCount yerde her prop bir kez (karışık sırayla), kalanlarda rastgele
+      const index = i < propCount ? (i + Math.floor(hash2(0, 7, seed) * propCount)) % propCount : Math.floor(hash2(i, 7, seed) * propCount);
+      props.push({ gx, gy, index });
     }
   }
   return { w, h, floor, walls, props };
