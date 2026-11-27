@@ -29,6 +29,7 @@ import {
   floorAssetId,
   HERO_VISUAL,
   RARITY_HEX,
+  THEME_IDS,
   THEMES,
   themeFor,
   wallAssetId,
@@ -183,6 +184,8 @@ export class IsoScene {
         jobs.push(this.registry.loadSheet('dusman', v.assetId));
       }
     }
+    // Tüm temaların zemin/duvar/prop görselleri (yalnızca manifest'te olanlar istenir)
+    for (const id of THEME_IDS) jobs.push(this.ensureThemeAssets(id));
     await Promise.all(jobs);
   }
 
