@@ -1,0 +1,46 @@
+{
+  "id": "iskelet_boss",
+  "frameWidth": 96,
+  "frameHeight": 96,
+  "anchor": {
+    "x": 48,
+    "y": 92
+  },
+  "directions": [
+    "SE",
+    "SW"
+  ],
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "walk": {
+      "row": 2,
+      "frames": 6,
+      "fps": 10,
+      "loop": true
+    },
+    "attack": {
+      "row": 4,
+      "frames": 5,
+      "fps": 12,
+      "loop": false,
+      "hitFrame": 2
+    },
+    "hurt": {
+      "row": 6,
+      "frames": 2,
+      "fps": 10,
+      "loop": false
+    },
+    "death": {
+      "row": 8,
+      "frames": 5,
+      "fps": 8,
+      "loop": false
+    }
+  }
+}
