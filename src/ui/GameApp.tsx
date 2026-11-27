@@ -23,6 +23,7 @@ import type { EventLogStore } from './eventLog';
 import { HeroPanel } from './HeroPanel';
 import { CoinIcon, MaterialIcon } from './icons';
 import { DungeonTab, EventsTab, InventoryTab, VillageTab } from './Tabs';
+import { uiSkin } from './uiSkin';
 import { Bar, ItemTooltip, useControllerVersion, type TipState } from './widgets';
 
 type TabId = 'kahraman' | 'envanter' | 'dungeon' | 'olaylar' | 'koy';
@@ -45,9 +46,11 @@ export function GameApp({ controller, log }: { controller: GameController; log: 
     void sharedManifest().then(setManifest);
   }, []);
   const newItems = s.inventory.length;
+  // Mutlak URL: CSS değişkenindeki göreli url() stil dosyasına göre çözülür (build'de yanlış yol).
+  const skin = uiSkin(manifest, new URL(import.meta.env.BASE_URL, location.href).href);
 
   return (
-    <div class="game" data-testid="game">
+    <div class={`game ${skin.className}`} style={skin.vars} data-testid="game">
       <TopBar c={controller} s={s} manifest={manifest} />
       <aside class="col-left">
         <HeroPanel c={controller} s={s} manifest={manifest} setTip={setTip} />
@@ -102,7 +105,7 @@ function TopBar({ c, s, manifest }: { c: GameController; s: GameState; manifest:
         Idler
       </div>
       <div class="res gold" title="Altın" data-testid="gold">
-        <CoinIcon size={18} />
+        <CoinIcon size={20} manifest={manifest} />
         <b>{formatNumber(s.gold)}</b>
       </div>
       <div class="res mats">
@@ -174,7 +177,7 @@ function Stage({ c, s, log, onEnter }: { c: GameController; s: GameState; log: E
                 c.actions.enterDungeon(last?.id ?? 'cellar', last?.difficulty ?? 1);
               }}
             >
-              {s.lastDungeon ? `${getDungeon(s.lastDungeon.id).name}'a dön` : "Mahzen'e gir"}
+              {s.lastDungeon ? `Geri dön: ${getDungeon(s.lastDungeon.id).name}` : "Mahzen'e gir"}
             </button>
             <button class="btn" onClick={onEnter}>
               Dungeon seç
@@ -235,7 +238,7 @@ function DeathOverlay({ s, lost }: { s: GameState; lost: number }) {
         </div>
         <div class="death-info muted">
           {s.settings.autoReenter && s.lastDungeon
-            ? `İyileşince ${getDungeon(s.lastDungeon.id).name}'a otomatik dönecek.`
+            ? `İyileşince otomatik olarak geri dönecek: ${getDungeon(s.lastDungeon.id).name}.`
             : 'İyileşince köyde bekleyecek.'}
         </div>
       </div>
@@ -288,7 +291,7 @@ function SummaryModal({ summary, manifest, onClose }: { summary: ProgressSummary
         <div class="modal-sub">{formatDuration(summary.simulatedMs)} geçti{summary.capped && ' (offline süre sınırı)'}</div>
         <div class="sum-grid">
           <div class="sum gold">
-            <CoinIcon size={22} />
+            <CoinIcon size={26} manifest={manifest} />
             <b>{formatNumber(summary.gold)}</b>
             <span>altın</span>
           </div>

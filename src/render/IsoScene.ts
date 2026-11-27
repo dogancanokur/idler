@@ -353,7 +353,6 @@ export class IsoScene {
       hero.setHp(s.hero.hp, derivedStats(s.hero).maxHp, true);
       if (run.phase === 'recovering') {
         hero.die();
-        hero.alpha = 0.0;
       }
     } else if (this.hero) {
       this.removeUnit(this.hero);
@@ -408,7 +407,7 @@ export class IsoScene {
     switch (e.type) {
       case 'runStart': {
         this.setTheme(themeFor(getDungeon(e.dungeonId).theme));
-        for (const u of this.enemies.values()) u.die();
+        for (const u of this.enemies.values()) u.vanish();
         const hero = this.ensureHero();
         hero.revive();
         hero.place(HERO_ENTRY.x, HERO_ENTRY.y);
@@ -485,10 +484,16 @@ export class IsoScene {
         break;
       }
       case 'heroRecovered':
+        // Ceset kaldırılır; otomatik tekrar giriş varsa hemen ardından runStart yeni girişi oynatır.
+        if (this.hero) {
+          this.removeUnit(this.hero);
+          this.hero = null;
+        }
         break;
       case 'runEnd': {
+        // Kahraman gitti: kalan düşmanlar solarak kaybolur
+        for (const u of this.enemies.values()) u.vanish();
         if (e.reason === 'retreat') {
-          for (const u of this.enemies.values()) u.die();
           if (this.hero && !this.hero.dying) {
             this.hero.setFacing('SW');
             this.hero.leaving = true;

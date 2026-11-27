@@ -53,6 +53,7 @@ export class UnitView extends Container {
   private lungeDx = 0;
   private lungeDy = 0;
   dying = false;
+  private vanishing = false;
   private deadT = 0;
   /** Tamamen kayboldu (sahneden çıkarılabilir) */
   gone = false;
@@ -186,9 +187,18 @@ export class UnitView extends Container {
     this.play('death');
   }
 
+  /** Ölüm animasyonu olmadan solarak kaybol (geri çekilme / kahraman düşünce düşmanlar) */
+  vanish(): void {
+    if (this.dying) return;
+    this.dying = true;
+    this.vanishing = true;
+    this.deadT = 0;
+  }
+
   /** Ölümden geri getir (kahraman iyileşince) */
   revive(): void {
     this.dying = false;
+    this.vanishing = false;
     this.gone = false;
     this.leaving = false;
     this.deadT = 0;
@@ -276,9 +286,15 @@ export class UnitView extends Container {
     if (this.dying) {
       this.deadT += dt;
       this.hpBar.visible = false;
-      if (this.sheet) {
-        if (this.deadT > SHEET_CORPSE_MS) this.alpha = Math.max(0, 1 - (this.deadT - SHEET_CORPSE_MS) / DEATH_FADE_MS);
-        if (this.deadT > SHEET_CORPSE_MS + DEATH_FADE_MS) this.gone = true;
+      if (this.vanishing) {
+        this.alpha = Math.max(0, 1 - this.deadT / 1200);
+        if (this.alpha <= 0) this.gone = true;
+      } else if (this.sheet) {
+        // Kahramanın cesedi kalır (iyileşme ekranı arkasında); düşmanlarınki solar.
+        if (this.fighterId === 'hero') {
+          /* ceset kalıcı */
+        } else if (this.deadT > SHEET_CORPSE_MS) this.alpha = Math.max(0, 1 - (this.deadT - SHEET_CORPSE_MS) / DEATH_FADE_MS);
+        if (this.fighterId !== 'hero' && this.deadT > SHEET_CORPSE_MS + DEATH_FADE_MS) this.gone = true;
       } else {
         const k = Math.min(1, this.deadT / DEATH_FADE_MS);
         this.body.rotation = -k * 1.2 * (this.body.scale.x < 0 ? -1 : 1);

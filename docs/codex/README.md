@@ -41,3 +41,13 @@ Bu klasördeki dosyalar, oyunun görsel asset'lerini üretmek için hazırlanmı
 5. Id'ler birebir korunmalı; kod bu isimlere bağlı olacak.
 
 Oyun, asset gelene kadar yer tutucu renkli kutularla çalışır; teslim edilen dosyalar yer tutucuların yerine geçecektir.
+
+## Asset'ler nasıl eklenir
+
+1. PNG'yi (animasyonlu birimlerde yanına aynı adlı `.json`) `public/assets/<kategori>/<id>.png` olarak koy
+   (kategoriler: `kahraman`, `yoldas`, `dusman`, `zemin`, `koy`, `ikon`, `ui`).
+2. `npm run dev` çalıştır (zaten açıksa gerek yok): `public/assets/manifest.json` otomatik yeniden üretilir ve sayfa yenilenir.
+   Elle üretmek için `npm run assets`; `npm run build` de önce manifest üretir.
+3. Oyun yalnızca manifest'te listelenen dosyaları yükler; olmayanlar için yer tutucu çizer (404 isteği yapılmaz).
+   Sheet JSON'u geçersizse veya PNG boyutu metadata ile uyuşmazsa konsola tek uyarı yazılır ve yer tutucu kullanılır.
+4. Id eşlemeleri (core id → asset id): `src/render/themes.ts` (`ENEMY_VISUALS`, `ICON_BY_BASE`, `MATERIAL_ICON`, tema prop listeleri).

@@ -31,7 +31,9 @@ export function ItemIcon({ item, manifest, size = 30 }: { item: Item; manifest: 
   return <SlotGlyph slot={item.slot} size={size} />;
 }
 
-export function CoinIcon({ size = 16 }: { size?: number }) {
+export function CoinIcon({ size = 16, manifest }: { size?: number; manifest?: AssetManifest | null }) {
+  if (manifest?.hasImage('ikon', 'altin'))
+    return <img class="icon-img coin" src={`${import.meta.env.BASE_URL}assets/ikon/altin.png`} width={size} height={size} alt="" />;
   return (
     <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" class="coin">
       <ellipse cx="8" cy="10.5" rx="6" ry="3" fill="#a87a22" stroke="#1b1626" stroke-width="1" />

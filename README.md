@@ -13,7 +13,8 @@ Tasarım dokümanı: [`docs/2026-11-27/tasarim/oyun-tasarimi.md`](docs/2026-11-2
 
 ```bash
 npm install          # bağımlılıklar
-npm run dev          # tarayıcıda geliştirme: http://localhost:5173
+npm run dev          # tarayıcıda geliştirme: http://localhost:5173 (önce asset manifest'i üretilir)
+npm run assets       # public/assets/manifest.json'u elle yeniden üret
 npm test             # Vitest testleri
 npm run typecheck    # tsc --noEmit
 npm run build        # üretim build'i (dist/)
@@ -27,8 +28,9 @@ npm run tauri build  # masaüstü paket (src-tauri/target/release/bundle)
 src/core/      saf, deterministik oyun mantığı (DOM/PixiJS bilmez) + data/
 src/app/       GameController: oyun döngüsü, görünürlük, kayıt, catch-up
 src/platform/  saat, localStorage, görünürlük (document + Tauri pencere olayları)
-src/ui/        Preact arayüz (şimdilik debug paneli)
-src/render/    PixiJS izometrik sahne (Faz 3)
+src/ui/        Preact arayüz (oyun arayüzü; eski debug paneli: ?debug=1)
+src/render/    PixiJS izometrik sahne + asset yükleyici (yer tutucu yedekli)
+public/assets/ oyun görselleri (docs/codex), manifest.json otomatik üretilir
 src-tauri/     Tauri v2 kabuğu
 tests/         Vitest testleri
 docs/          tasarım ve ilerleme notları
