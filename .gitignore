@@ -11,3 +11,4 @@ src-tauri/gen/schemas
 .idea/
 .vscode/*
 !.vscode/extensions.json
+public/assets/manifest.json

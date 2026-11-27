@@ -5,11 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "predev": "node scripts/gen-asset-manifest.mjs",
     "build": "tsc --noEmit && vite build",
+    "prebuild": "node scripts/gen-asset-manifest.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
+    "assets": "node scripts/gen-asset-manifest.mjs",
     "tauri": "tauri",
     "icons": "node scripts/gen-icon.mjs && tauri icon src-tauri/icons/source.png -o src-tauri/icons"
   },
